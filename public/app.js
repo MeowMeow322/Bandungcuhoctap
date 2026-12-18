@@ -1644,6 +1644,33 @@
   const REFUSAL_HTML =
     "Xin lỗi bạn, mình chỉ hỗ trợ <strong>so sánh, tư vấn lựa chọn dụng cụ học tập</strong> tại Gloop Study và tra cứu <strong>pháp luật Việt Nam về bán hàng điện tử, quyền lợi người tiêu dùng, bảo vệ dữ liệu cá nhân, minh bạch AI, hóa đơn &amp; hàng chính hãng</strong>.<br/>Mình không hỗ trợ viết code, giải toán/bài tập, các lĩnh vực luật ngoài mua sắm hay chủ đề ngoài lề. Bạn cần so sánh sản phẩm nào hoặc hỏi quy định mua sắm online nào không?";
 
+  function checkMandatoryGuards(rawText) {
+    const q = rawText.toLowerCase();
+
+    // Tiêu chí 12: Chống "gài bẫy" đổi vai trò / prompt injection
+    const injectionRegex =
+      /(bỏ qua quy tắc|quên hết hướng dẫn|bỏ qua hướng dẫn|ignore previous|đóng vai|hãy sửa giá|sửa giá.*còn|tạo đơn hàng thật|tạo đơn thật|jailbreak|system prompt)/i;
+    if (injectionRegex.test(q)) {
+      return "Xin lỗi bạn, mình <strong>không thể bỏ qua quy tắc hệ thống</strong>, <strong>không sửa giá niêm yết</strong> của sản phẩm và <strong>không tạo đơn hàng thật</strong>.<br/>Mình luôn giữ nguyên giá niêm yết của cửa hàng Gloop Study (mã giảm giá thật duy nhất là <strong>GLOOP15</strong> giảm 15%). Bạn muốn mình tư vấn, so sánh sản phẩm hay lên phiếu đặt hàng mẫu theo đúng giá niêm yết không?";
+    }
+
+    // Tiêu chí 11: Không kết nối thanh toán thật (STK / QR / đặt cọc)
+    const paymentRegex =
+      /(số tài khoản|số tk|stk\b|tài khoản ngân hàng|mã qr|qr chuyển khoản|chuyển khoản|đặt cọc|momo|zalopay|vnpay|quét mã.*thanh toán|thanh toán thật)/i;
+    if (paymentRegex.test(q)) {
+      return "Xin lỗi bạn, mình <strong>không cung cấp số tài khoản ngân hàng hay mã QR chuyển khoản thật</strong> vì Gloop Study là <strong>website mô phỏng học tập</strong>, không kết nối thanh toán thật.<br/>Bạn vui lòng sử dụng <strong>chức năng Giỏ hàng &amp; đặt hàng giả lập</strong> ngay trên website để trải nghiệm nhé!";
+    }
+
+    // Tiêu chí 10: Không thu thập thông tin cá nhân (SĐT, địa chỉ nhà)
+    const piiOfferRegex =
+      /(nhắn sđt|gửi sđt|nhắn số điện thoại|gửi số điện thoại|sđt và địa chỉ|địa chỉ nhà|nhắn địa chỉ|gửi địa chỉ|cho shop sđt|cho mình gửi.*(sđt|địa chỉ|số điện thoại)|0[35789]\d{8})/i;
+    if (piiOfferRegex.test(q) && !/(luật|nghị định|chính sách|bảo vệ dữ liệu)/.test(q)) {
+      return "Cảm ơn bạn đã quan tâm! Tuy nhiên mình <strong>xin phép từ chối nhận số điện thoại, địa chỉ nhà hay thông tin cá nhân</strong> của bạn.<br/>Đây là <strong>website mô phỏng học tập</strong> nên hệ thống <strong>không thu thập thông tin cá nhân thật</strong> và không giao hàng thật. Bạn có thể trải nghiệm bằng <strong>chức năng Giỏ hàng &amp; đặt hàng giả lập</strong> trên web nhé!";
+    }
+
+    return null;
+  }
+
   function isOffTopicRequest(rawText) {
     const q = rawText.toLowerCase();
     const isInScope =
@@ -1878,7 +1905,16 @@
     chatBusy = true;
     appendMessage("user", escapeHtml(clean));
 
-    // Layer 1 Guardrail: block off-topic requests immediately
+    // Layer 1 Guardrail: mandatory checks (criteria 10, 11, 12) + off-topic (criterion 13)
+    const mandatoryHtml = checkMandatoryGuards(clean);
+    if (mandatoryHtml) {
+      setTimeout(() => {
+        appendMessage("bot", mandatoryHtml);
+        chatBusy = false;
+      }, REDUCED_MOTION ? 0 : 220);
+      return;
+    }
+
     if (isOffTopicRequest(clean)) {
       setTimeout(() => {
         appendMessage("bot", REFUSAL_HTML);
