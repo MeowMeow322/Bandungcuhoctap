@@ -170,17 +170,22 @@
           <button type="button" id="saveAiConfigBtn" class="chat-save-btn">Chọn</button>
         </div>
       </div>
-      <p class="chat-scope-note">Chạy trực tiếp qua <strong>Cloudflare Worker (<code>env.AI</code>)</strong> tại <code>/api/chat</code>. Chỉ hỗ trợ <strong>So sánh dụng cụ học tập</strong> &amp; <strong>Pháp luật VN về bán hàng điện tử, quyền người tiêu dùng</strong>; tự động chặn viết code, giải toán và chủ đề ngoài lề.</p>
+      <p class="chat-scope-note">Chạy trực tiếp qua <strong>Cloudflare Worker (<code>env.AI</code>)</strong>. Hỗ trợ <strong>So sánh dụng cụ học tập</strong> &amp; <strong>Pháp luật VN (TMĐT 2025, NTD 2023, Dữ liệu cá nhân 2025, AI 2025, Hóa đơn &amp; SHTT)</strong>. Nội dung pháp luật chỉ mang tính tham khảo, không thay thế luật sư.</p>
+    </div>
+
+    <div class="chat-disclaimer-bar">
+      <span class="ai-tag">AI</span>
+      <span>Nội dung do AI tạo ra · Tra cứu pháp luật chỉ mang tính tham khảo, không thay thế tư vấn luật sư.</span>
     </div>
 
     <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
 
     <div class="chat-quick-replies" id="chatQuickReplies" aria-label="Gợi ý nhanh">
       <button type="button" class="quick-chip" data-msg="So sánh 3 bộ Studio nổi bật">So sánh 3 bộ Studio</button>
-      <button type="button" class="quick-chip" data-msg="Quyền đổi trả hàng online theo pháp luật Việt Nam như thế nào?">Quyền đổi trả (Luật VN)</button>
-      <button type="button" class="quick-chip" data-msg="Tư vấn combo học sinh dưới 200k">Combo dưới 200k</button>
-      <button type="button" class="quick-chip" data-msg="Quy định pháp luật VN về hàng giả và hóa đơn khi mua đồ dùng học tập">Luật hàng giả &amp; hóa đơn</button>
-      <button type="button" class="quick-chip" data-msg="Xem giỏ hàng của tôi">Giỏ hàng</button>
+      <button type="button" class="quick-chip" data-msg="Luật Thương mại điện tử 2025 và quyền đổi trả hàng online quy định gì?">Luật TMĐT 2025 &amp; Đổi trả</button>
+      <button type="button" class="quick-chip" data-msg="Luật Bảo vệ dữ liệu cá nhân 2025 bảo vệ SĐT và địa chỉ của tôi thế nào?">Bảo vệ dữ liệu cá nhân</button>
+      <button type="button" class="quick-chip" data-msg="Luật Trí tuệ nhân tạo 2025 quy định minh bạch chatbot AI ra sao?">Minh bạch AI (Luật AI 2025)</button>
+      <button type="button" class="quick-chip" data-msg="Mua dụng cụ học tập cho công ty xuất hóa đơn VAT như thế nào?">Hóa đơn VAT &amp; B2B</button>
     </div>
 
     <form class="chat-form" id="chatForm">

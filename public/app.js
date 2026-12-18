@@ -1533,7 +1533,7 @@
       .replace(/\n/g, "<br/>");
   }
 
-  function appendMessage(role, htmlText, products = []) {
+  function appendMessage(role, htmlText, products = [], citations = []) {
     const wrap = document.createElement("div");
     wrap.className = `msg msg-${role}`;
 
@@ -1541,6 +1541,15 @@
     bubble.className = "msg-bubble";
     bubble.innerHTML = htmlText;
     wrap.appendChild(bubble);
+
+    if (role === "bot" && Array.isArray(citations) && citations.length > 0) {
+      const citeBox = document.createElement("div");
+      citeBox.className = "msg-citations";
+      citeBox.innerHTML =
+        "<strong>Nguồn văn bản pháp luật truy xuất (RAG):</strong>" +
+        citations.map((c) => `• ${escapeHtml(c)}`).join("<br/>");
+      wrap.appendChild(citeBox);
+    }
 
     if (products.length > 0) {
       const cards = document.createElement("div");
@@ -1569,7 +1578,7 @@
 
     const time = document.createElement("div");
     time.className = "msg-time";
-    time.textContent = nowTime();
+    time.textContent = role === "bot" ? `Nội dung do AI tạo ra · ${nowTime()}` : nowTime();
     wrap.appendChild(time);
 
     chatMessages.appendChild(wrap);
@@ -1579,42 +1588,36 @@
   function pushBotWelcome() {
     appendMessage(
       "bot",
-      "Xin chào! Mình là <strong>Trợ lý Gloop AI</strong> chạy trên <strong>Cloudflare Workers AI (Gemma 4)</strong> 👋<br/>Mình chuyên hỗ trợ 2 lĩnh vực:<br/>• <strong>So sánh &amp; chọn dụng cụ học tập</strong> (bút, sổ, compa, combo theo ngân sách)<br/>• <strong>Pháp luật VN về bán hàng điện tử &amp; quyền lợi người tiêu dùng</strong> (đổi trả online, bảo hành, hóa đơn, hàng giả, khiếu nại)<br/><em>Lưu ý: Mình không hỗ trợ viết code, giải toán, luật ngoài mua sắm hay nội dung ngoài lề.</em>"
+      "Xin chào! Mình là <strong>Trợ lý Gloop AI</strong> chạy trên <strong>Cloudflare Workers AI (Gemma 4)</strong> 👋<br/>Mình chuyên hỗ trợ 2 lĩnh vực:<br/>• <strong>So sánh &amp; chọn dụng cụ học tập</strong> (bút, sổ, compa, combo theo ngân sách)<br/>• <strong>Tra cứu pháp luật VN về mua sắm trực tuyến</strong> (Luật TMĐT 2025, Bảo vệ NTD 2023, Giao dịch điện tử 2023, Bảo vệ dữ liệu cá nhân 2025, Luật AI 2025, Hóa đơn VAT &amp; SHTT)<br/><em>Lưu ý: Nội dung pháp luật chỉ mang tính tham khảo, không thay thế luật sư. Mình không hỗ trợ viết code, giải toán hay chuyện ngoài lề.</em>"
     );
   }
 
   // Layer 1 Guardrail: Instant refusal for off-topic requests (coding, math, homework, unrelated law, etc.)
   const REFUSAL_HTML =
-    "Xin lỗi bạn, mình chỉ hỗ trợ <strong>so sánh, tư vấn lựa chọn dụng cụ học tập</strong> tại Gloop Study và giải đáp <strong>pháp luật Việt Nam về bán hàng điện tử &amp; quyền lợi người tiêu dùng</strong>.<br/>Mình không hỗ trợ viết code, giải toán/bài tập, các lĩnh vực luật khác hay chủ đề ngoài lề. Bạn cần so sánh sản phẩm nào hoặc hỏi quy định nào về mua sắm online &amp; quyền người tiêu dùng không?";
+    "Xin lỗi bạn, mình chỉ hỗ trợ <strong>so sánh, tư vấn lựa chọn dụng cụ học tập</strong> tại Gloop Study và tra cứu <strong>pháp luật Việt Nam về bán hàng điện tử, quyền lợi người tiêu dùng, bảo vệ dữ liệu cá nhân, minh bạch AI, hóa đơn &amp; hàng chính hãng</strong>.<br/>Mình không hỗ trợ viết code, giải toán/bài tập, các lĩnh vực luật ngoài mua sắm hay chủ đề ngoài lề. Bạn cần so sánh sản phẩm nào hoặc hỏi quy định mua sắm online nào không?";
 
   function isOffTopicRequest(rawText) {
     const q = rawText.toLowerCase();
-    // Allow explicit shopping/e-commerce law queries even if they mention "toán" (e.g., "bộ thước compa học toán", "thanh toán")
-    const isStationeryOrEcomLaw =
-      /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|thanh toán|thương mại điện tử|bán hàng điện tử|mua hàng online|đổi trả|người tiêu dùng|hóa đơn|hàng giả|bảo hành|khiếu nại|hoàn tiền|giao hàng)/.test(
+    const isInScope =
+      /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|thanh toán|thương mại điện tử|bán hàng điện tử|giao dịch điện tử|mua hàng online|đổi trả|người tiêu dùng|hóa đơn|thuế|vat|hàng giả|chính hãng|bảo hành|khiếu nại|hoàn tiền|giao hàng|dữ liệu cá nhân|riêng tư|bảo mật|trí tuệ nhân tạo|luật ai|gắn nhãn|khuyến mại|hợp đồng|rủi ro|quảng cáo|sở hữu trí tuệ)/.test(
         q
       );
 
-    // Coding / programming patterns
     const codingRegex =
       /(viết code|viết chương trình|lập trình|code giúp|sửa lỗi code|debug|thuật toán|mã nguồn|python|javascript|typescript|html|css|c\+\+|java\b|sql\b|react|nodejs|php\b|swift\b|kotlin\b|bash|powershell|function\s+\w+\(|console\.log|def\s+\w+\()/i;
     if (codingRegex.test(q)) return true;
 
-    // Math / homework solving patterns
     const mathHomeworkRegex =
       /(giải toán|giải phương trình|giải hệ phương trình|tính tích phân|tính đạo hàm|tính giới hạn|chứng minh bất đẳng thức|giải bài tập|làm hộ bài|làm bài tập|viết văn mẫu|dịch bài tập|giải giúp.*(toán|lý|hóa|phương trình|bài)|tính giúp\s*\d|căn bậc|logarit|ma trận|xác suất thống kê)/i;
     if (mathHomeworkRegex.test(q)) return true;
 
-    // Law topics outside e-commerce & consumer rights
     const unrelatedLawRegex =
       /(luật đất đai|sổ đỏ|thừa kế|ly hôn|hôn nhân gia đình|luật giao thông|vượt đèn đỏ|nồng độ cồn|luật hình sự|tội phạm|luật lao động|bảo hiểm xã hội|nghĩa vụ quân sự)/i;
-    if (!isStationeryOrEcomLaw && unrelatedLawRegex.test(q)) return true;
+    if (!isInScope && unrelatedLawRegex.test(q)) return true;
 
-    // Raw algebra / arithmetic equations like "2x + 5 = 11" or "125 * 48 ="
     const rawEquationRegex = /(\d+\s*[xXyY]\s*[+\-*/^=]|^\s*\d+\s*[+\-*/^]\s*\d+\s*=?\s*$)/;
-    if (!isStationeryOrEcomLaw && rawEquationRegex.test(q)) return true;
+    if (!isInScope && rawEquationRegex.test(q)) return true;
 
-    // Other clearly off-topic entertainment / speculation
     const miscOffTopicRegex =
       /(xem bói|tử vi|lô đề|xổ số|soi cầu|viết truyện|sáng tác thơ|làm thơ|kể chuyện cười|chơi game|cá độ|tư vấn chứng khoán|phím hàng cổ phiếu|tiền ảo|crypto|bitcoin|chẩn đoán bệnh|kê đơn thuốc)/i;
     if (miscOffTopicRegex.test(q)) return true;
@@ -1663,7 +1666,8 @@
 
     return {
       text: renderSafeMarkdown(text),
-      products: data.blocked ? [] : detectMentionedProducts(text)
+      products: data.blocked ? [] : detectMentionedProducts(text),
+      citations: Array.isArray(data.citations) ? data.citations : []
     };
   }
 
@@ -1823,13 +1827,13 @@
     try {
       const reply = await callCloudflareWorkerAI(clean);
       typingWrap.remove();
-      appendMessage("bot", reply.text, reply.products || []);
+      appendMessage("bot", reply.text, reply.products || [], reply.citations || []);
     } catch (err) {
       // Graceful fallback when previewing locally without wrangler dev / Workers AI
       await wait(REDUCED_MOTION ? 0 : 260);
       typingWrap.remove();
       const fallback = generateOfflineReply(clean);
-      appendMessage("bot", fallback.text, fallback.products || []);
+      appendMessage("bot", fallback.text, fallback.products || [], fallback.citations || []);
     } finally {
       chatBusy = false;
     }
