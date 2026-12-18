@@ -1732,10 +1732,16 @@
       };
     }
 
-    // 4. Shipping / return policy
+    // 4. Shipping / return / warranty / privacy policy of Gloop Study
+    if (/(dữ liệu|riêng tư|bảo mật|xóa dữ liệu|thông tin cá nhân)/.test(q)) {
+      return {
+        text: "🔒 <strong>Chính sách Bảo vệ dữ liệu người dùng Gloop Study</strong> (tuân thủ <strong>Luật Bảo vệ dữ liệu cá nhân 2025 — 91/2025/QH15</strong>):<br/>• Chỉ thu thập thông tin tối thiểu để giao hàng (Họ tên, SĐT, Địa chỉ); kết nối mã hóa HTTPS/TLS.<br/>• Cam kết <strong>không bán hay chia sẻ dữ liệu</strong> cho bên thứ ba ngoài đơn vị vận chuyển; lịch sử chat chỉ giữ tạm trong phiên trình duyệt và xóa ngay khi làm mới (↻).<br/>• Bạn có quyền yêu cầu xem, chỉnh sửa hoặc xóa dữ liệu cá nhân bất cứ lúc nào qua <code>hello@gloopstudy.vn</code> hoặc Hotline <strong>1900 6868</strong>."
+      };
+    }
+
     if (/(giao hàng|ship|vận chuyển|đổi trả|bảo hành|bao lâu)/.test(q)) {
       return {
-        text: "📦 <strong>Giao hàng:</strong> Nội thành 1–2 ngày, toàn quốc 2–3 ngày. Miễn phí ship cho đơn từ <strong>250.000₫</strong>.<br/>🔄 <strong>Đổi trả:</strong> Đổi mới miễn phí trong 7 ngày nếu bút tắc mực hoặc lỗi sản xuất (tuân thủ Luật Bảo vệ quyền lợi người tiêu dùng VN)."
+        text: "📦 <strong>Giao hàng:</strong> Nội thành 1–2 ngày, toàn quốc 2–3 ngày (freeship từ <strong>250.000₫</strong>).<br/>🔄 <strong>Đổi trả (7 ngày):</strong> Đổi mới hoặc hoàn tiền miễn phí 100% (shop chịu ship 2 chiều) nếu hàng lỗi sản xuất/sai mẫu; xử lý trong 2–3 ngày làm việc.<br/>🛡️ <strong>Bảo hành:</strong> 30 ngày cho dụng cụ cơ khí &amp; hộp cứng (compa, hộp bút Pro, gọt chì); 1-đổi-1 trong 7 ngày cho lỗi mực bút &amp; gáy sổ. Liên hệ Hotline <strong>1900 6868</strong> hoặc <code>hello@gloopstudy.vn</code>."
       };
     }
 
