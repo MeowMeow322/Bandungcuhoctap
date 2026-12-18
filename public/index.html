@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gloop Study · Dụng Cụ Học Tập &amp; Trợ Lý AI</title>
+  <meta name="description" content="Gloop Study — Cửa hàng dụng cụ học tập sáng tạo chuẩn thiết kế studio, tích hợp trợ lý AI tư vấn chọn bút, sổ và combo học tập." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@300..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="pre">
+  <!-- Hidden SVG filters for vertical motion blur -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="vb0" x="-20%" y="-40%" width="140%" height="180%">
+        <feGaussianBlur id="vb0-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+      <filter id="vb1" x="-20%" y="-40%" width="140%" height="180%">
+        <feGaussianBlur id="vb1-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Fixed Top Navigation -->
+  <header class="nav" role="banner">
+    <a href="#top" class="brand" id="brandLink">Gloop Study</a>
+    <nav class="nav-links rise" aria-label="Điều hướng chính">
+      <a href="#home" class="nav-link active" data-nav="home">Trang chủ</a>
+      <a href="#collection" class="nav-link" data-nav="collection">Bộ sưu tập</a>
+      <a href="#about" class="nav-link" data-nav="about">Về chúng tôi</a>
+      <a href="#contact" class="nav-link" data-nav="contact">Liên hệ</a>
+    </nav>
+    <div class="nav-icons">
+      <button type="button" class="icon-btn search-btn" id="openSearchBtn" aria-label="Tìm kiếm sản phẩm" title="Tìm kiếm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <line x1="15.8" y1="15.8" x2="20" y2="20" />
+        </svg>
+      </button>
+      <button type="button" class="icon-btn cart-btn" id="openCartBtn" aria-label="Mở giỏ hàng" title="Giỏ hàng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8h12l1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H6.3a1.5 1.5 0 0 1-1.5-1.5L6 8Z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Interactive Hero Stage -->
+  <main class="hero" id="hero" aria-label="Trưng bày bộ dụng cụ học tập nổi bật">
+    <div class="frame" id="frame">
+      <!-- Layered Giant Condensed Headline -->
+      <div class="word word-art" id="wordArt" aria-hidden="true">STUDY</div>
+      <div class="word word-toys" id="wordToys" aria-hidden="true">GEAR</div>
+
+      <!-- Contact Shadow -->
+      <div class="contact-shadow" id="contactShadow" aria-hidden="true"></div>
+
+      <!-- Figures container (6 glossy vinyl-style stationery items injected by JS) -->
+
+      <!-- Variant Info Block -->
+      <div class="variant-block rise" id="variantBlock">
+        <span class="pill-tag" id="variantTag">Phiên bản Studio</span>
+        <div class="variant-swap" id="variantSwap">
+          <h1 class="variant-name" id="variantName">Bộ Bút Pastel Berry</h1>
+          <p class="variant-spec" id="variantSpec">Ngòi 0.5mm + Mực khô nhanh + 1 trên 500</p>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <p class="description" id="description">
+        Những bộ dụng cụ học tập giàu cảm hứng với thiết kế bo tròn tinh tế và sắc màu tươi sáng. Mỗi bộ sản phẩm cùng phụ kiện đi kèm giúp bàn học của bạn luôn gọn gàng, sáng tạo mỗi ngày.
+      </p>
+
+      <!-- Variant Arrows -->
+      <div class="arrows rise" id="arrows">
+        <button type="button" class="arrow-btn" id="prevBtn" aria-label="Sản phẩm trước">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button type="button" class="arrow-btn" id="nextBtn" aria-label="Sản phẩm tiếp theo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Commerce Bar -->
+  <footer class="bottom-bar rise" id="bottomBar" role="contentinfo">
+    <div class="auth-group">
+      <button type="button" class="ghost-pill" id="openCatalogBtn">Xem Kho Hàng</button>
+      <button type="button" class="ghost-pill" id="openChatBarBtn">Hỏi AI Tư Vấn</button>
+    </div>
+
+    <div class="price" id="heroPrice" aria-live="polite">189.000₫</div>
+
+    <div class="commerce-right">
+      <div class="stepper" role="group" aria-label="Chọn số lượng">
+        <button type="button" class="step-btn" id="qtyMinus" aria-label="Giảm số lượng">−</button>
+        <span class="qty-val" id="qtyVal" aria-live="polite">1</span>
+        <button type="button" class="step-btn" id="qtyPlus" aria-label="Tăng số lượng">+</button>
+      </div>
+      <button type="button" class="buy-btn" id="buyNowBtn">Mua Ngay</button>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Launcher -->
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Mở trợ lý tư vấn dụng cụ học tập">
+    <span class="chat-fab-pulse" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+    </svg>
+    <span class="chat-fab-label">Trợ lý AI</span>
+  </button>
+
+  <!-- Integrated AI Chatbot Panel -->
+  <section class="chat-panel" id="chatPanel" aria-label="Trợ lý AI Gloop Study" aria-hidden="true">
+    <header class="chat-header">
+      <div class="chat-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="6" width="16" height="12" rx="4" />
+          <circle cx="9.5" cy="12" r="1.3" fill="currentColor" />
+          <circle cx="14.5" cy="12" r="1.3" fill="currentColor" />
+          <path d="M12 6V3" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="chat-title-wrap">
+        <h2 class="chat-title">Trợ lý Gloop AI</h2>
+        <p class="chat-status"><span class="status-dot"></span><span id="chatModelStatus">Gemma 4 · Cloudflare Workers AI</span></p>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" class="chat-icon-btn" id="chatSettingsBtn" title="Chọn model Gemma trên Cloudflare Workers AI" aria-label="Chọn model AI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+        </button>
+        <button type="button" class="chat-icon-btn" id="chatClearBtn" title="Làm mới cuộc trò chuyện" aria-label="Làm mới cuộc trò chuyện">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+        <button type="button" class="chat-icon-btn" id="chatCloseBtn" title="Đóng chat" aria-label="Đóng chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Cloudflare Workers AI Model Selector (No API Key Required) -->
+    <div class="chat-settings" id="chatSettings" hidden>
+      <div class="chat-setting-row">
+        <label for="aiModelSelect">Model Cloudflare Workers AI (Không cần API key)</label>
+        <div class="key-input-wrap">
+          <select id="aiModelSelect" class="chat-select">
+            <option value="@cf/google/gemma-4-26b-a4b-it">Gemma 4 26B A4B (Khuyên dùng)</option>
+            <option value="@cf/google/gemma-3-12b-it">Gemma 3 12B (Nhẹ &amp; nhanh)</option>
+          </select>
+          <button type="button" id="saveAiConfigBtn" class="chat-save-btn">Chọn</button>
+        </div>
+      </div>
+      <p class="chat-scope-note">Chạy trực tiếp qua <strong>Cloudflare Worker (<code>env.AI</code>)</strong> tại <code>/api/chat</code>. Chỉ hỗ trợ <strong>So sánh dụng cụ học tập</strong> &amp; <strong>Pháp luật Việt Nam</strong>; tự động chặn viết code, giải toán.</p>
+    </div>
+
+    <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+    <div class="chat-quick-replies" id="chatQuickReplies" aria-label="Gợi ý nhanh">
+      <button type="button" class="quick-chip" data-msg="So sánh 3 bộ Studio nổi bật">So sánh 3 bộ Studio</button>
+      <button type="button" class="quick-chip" data-msg="Quyền đổi trả hàng online theo pháp luật Việt Nam như thế nào?">Quyền đổi trả (Luật VN)</button>
+      <button type="button" class="quick-chip" data-msg="Tư vấn combo học sinh dưới 200k">Combo dưới 200k</button>
+      <button type="button" class="quick-chip" data-msg="Quy định pháp luật VN về hàng giả và hóa đơn khi mua đồ dùng học tập">Luật hàng giả &amp; hóa đơn</button>
+      <button type="button" class="quick-chip" data-msg="Xem giỏ hàng của tôi">Giỏ hàng</button>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input
+        type="text"
+        id="chatInput"
+        class="chat-input"
+        placeholder="So sánh sản phẩm hoặc hỏi pháp luật VN..."
+        autocomplete="off"
+        aria-label="Nhập câu hỏi cho trợ lý AI"
+      />
+      <button type="submit" class="chat-send-btn" aria-label="Gửi tin nhắn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13" />
+          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Slide-Over Collection / Catalog Modal -->
+  <div class="overlay" id="catalogOverlay" aria-hidden="true">
+    <div class="modal-sheet catalog-sheet" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+      <header class="sheet-header">
+        <div>
+          <span class="sheet-eyebrow">GLOOP STUDY · CỬA HÀNG</span>
+          <h2 class="sheet-title" id="catalogTitle">Bộ Sưu Tập Dụng Cụ Học Tập</h2>
+        </div>
+        <button type="button" class="close-circle" data-close="catalogOverlay" aria-label="Đóng bộ sưu tập">×</button>
+      </header>
+
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="catalogFilters" role="tablist" aria-label="Danh mục sản phẩm">
+          <button type="button" class="filter-pill active" data-cat="all">Tất cả</button>
+          <button type="button" class="filter-pill" data-cat="pen">Bút viết</button>
+          <button type="button" class="filter-pill" data-cat="notebook">Sổ &amp; Giấy</button>
+          <button type="button" class="filter-pill" data-cat="tools">Hộp bút &amp; Dụng cụ</button>
+          <button type="button" class="filter-pill" data-cat="combo">Combo Studio</button>
+        </div>
+        <div class="catalog-search-wrap">
+          <input type="search" id="catalogSearchInput" class="catalog-search" placeholder="Tìm bút gel, sổ chấm dot, compa..." aria-label="Tìm kiếm dụng cụ học tập" />
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="drawer cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="sheet-header">
+        <div>
+          <span class="sheet-eyebrow">GIỎ HÀNG CỦA BẠN</span>
+          <h2 class="sheet-title" id="cartTitle">Đơn Hàng Học Tập</h2>
+        </div>
+        <button type="button" class="close-circle" data-close="cartOverlay" aria-label="Đóng giỏ hàng">×</button>
+      </header>
+
+      <div class="free-ship-bar" id="freeShipBar">
+        <p class="free-ship-text" id="freeShipText">Mua thêm 250.000₫ để được miễn phí vận chuyển!</p>
+        <div class="free-ship-track"><div class="free-ship-fill" id="freeShipFill"></div></div>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-promo">
+        <input type="text" id="promoInput" class="promo-input" placeholder="Nhập mã giảm giá (thử: GLOOP15)" aria-label="Mã giảm giá" />
+        <button type="button" class="promo-btn" id="applyPromoBtn">Áp dụng</button>
+      </div>
+      <p class="promo-msg" id="promoMsg" aria-live="polite"></p>
+
+      <div class="cart-summary">
+        <div class="sum-row"><span>Tạm tính</span><strong id="cartSubtotal">0₫</strong></div>
+        <div class="sum-row" id="discountRow" hidden><span>Giảm giá (GLOOP15)</span><strong id="cartDiscount">−0₫</strong></div>
+        <div class="sum-row"><span>Vận chuyển</span><strong id="cartShipping">Miễn phí</strong></div>
+        <div class="sum-row sum-total"><span>Tổng cộng</span><strong id="cartTotal">0₫</strong></div>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm">
+        <div class="checkout-fields" id="checkoutFields" hidden>
+          <input type="text" id="custName" required placeholder="Họ và tên người nhận" aria-label="Họ và tên" />
+          <input type="tel" id="custPhone" required placeholder="Số điện thoại" aria-label="Số điện thoại" />
+          <input type="text" id="custAddress" required placeholder="Địa chỉ nhận hàng (Số nhà, Quận/Huyện, Tỉnh/TP)" aria-label="Địa chỉ nhận hàng" />
+        </div>
+        <button type="submit" class="checkout-btn" id="checkoutBtn">Đặt Hàng Ngay</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Info Modal (About / Contact) -->
+  <div class="overlay" id="infoOverlay" aria-hidden="true">
+    <div class="modal-sheet info-sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <header class="sheet-header">
+        <div>
+          <span class="sheet-eyebrow" id="infoEyebrow">GLOOP STUDY</span>
+          <h2 class="sheet-title" id="infoTitle">Về Gloop Study</h2>
+        </div>
+        <button type="button" class="close-circle" data-close="infoOverlay" aria-label="Đóng">×</button>
+      </header>
+      <div class="info-body" id="infoBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
