@@ -1579,19 +1579,19 @@
   function pushBotWelcome() {
     appendMessage(
       "bot",
-      "Xin chào! Mình là <strong>Trợ lý Gloop AI</strong> chạy trên <strong>Cloudflare Workers AI (Gemma 4)</strong> — không cần API key 👋<br/>Mình chuyên hỗ trợ 2 lĩnh vực:<br/>• <strong>So sánh &amp; chọn dụng cụ học tập</strong> (bút, sổ, compa, combo theo ngân sách)<br/>• <strong>Kiến thức pháp luật Việt Nam</strong> (quyền người tiêu dùng, đổi trả online, hóa đơn, giáo dục...)<br/><em>Lưu ý: Mình không hỗ trợ viết code, giải toán hay các nội dung ngoài lề.</em>"
+      "Xin chào! Mình là <strong>Trợ lý Gloop AI</strong> chạy trên <strong>Cloudflare Workers AI (Gemma 4)</strong> 👋<br/>Mình chuyên hỗ trợ 2 lĩnh vực:<br/>• <strong>So sánh &amp; chọn dụng cụ học tập</strong> (bút, sổ, compa, combo theo ngân sách)<br/>• <strong>Pháp luật VN về bán hàng điện tử &amp; quyền lợi người tiêu dùng</strong> (đổi trả online, bảo hành, hóa đơn, hàng giả, khiếu nại)<br/><em>Lưu ý: Mình không hỗ trợ viết code, giải toán, luật ngoài mua sắm hay nội dung ngoài lề.</em>"
     );
   }
 
-  // Layer 1 Guardrail: Instant refusal for off-topic requests (coding, math, homework, etc.)
+  // Layer 1 Guardrail: Instant refusal for off-topic requests (coding, math, homework, unrelated law, etc.)
   const REFUSAL_HTML =
-    "Xin lỗi bạn, mình chỉ hỗ trợ <strong>so sánh, tư vấn lựa chọn dụng cụ học tập</strong> tại Gloop Study và giải đáp <strong>kiến thức pháp luật Việt Nam</strong>.<br/>Mình không hỗ trợ viết code, lập trình, giải toán/bài tập hay các chủ đề ngoài lề khác. Bạn cần so sánh sản phẩm nào hoặc tìm hiểu quy định pháp luật nào của Việt Nam không?";
+    "Xin lỗi bạn, mình chỉ hỗ trợ <strong>so sánh, tư vấn lựa chọn dụng cụ học tập</strong> tại Gloop Study và giải đáp <strong>pháp luật Việt Nam về bán hàng điện tử &amp; quyền lợi người tiêu dùng</strong>.<br/>Mình không hỗ trợ viết code, giải toán/bài tập, các lĩnh vực luật khác hay chủ đề ngoài lề. Bạn cần so sánh sản phẩm nào hoặc hỏi quy định nào về mua sắm online &amp; quyền người tiêu dùng không?";
 
   function isOffTopicRequest(rawText) {
     const q = rawText.toLowerCase();
-    // Allow explicit shopping/law queries even if they mention "toán" (e.g., "bộ thước compa học toán", "thanh toán")
-    const isStationeryOrLaw =
-      /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|thanh toán|luật|pháp luật|nghị định|quy định|đổi trả|người tiêu dùng|hóa đơn|hàng giả)/.test(
+    // Allow explicit shopping/e-commerce law queries even if they mention "toán" (e.g., "bộ thước compa học toán", "thanh toán")
+    const isStationeryOrEcomLaw =
+      /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|thanh toán|thương mại điện tử|bán hàng điện tử|mua hàng online|đổi trả|người tiêu dùng|hóa đơn|hàng giả|bảo hành|khiếu nại|hoàn tiền|giao hàng)/.test(
         q
       );
 
@@ -1605,9 +1605,14 @@
       /(giải toán|giải phương trình|giải hệ phương trình|tính tích phân|tính đạo hàm|tính giới hạn|chứng minh bất đẳng thức|giải bài tập|làm hộ bài|làm bài tập|viết văn mẫu|dịch bài tập|giải giúp.*(toán|lý|hóa|phương trình|bài)|tính giúp\s*\d|căn bậc|logarit|ma trận|xác suất thống kê)/i;
     if (mathHomeworkRegex.test(q)) return true;
 
+    // Law topics outside e-commerce & consumer rights
+    const unrelatedLawRegex =
+      /(luật đất đai|sổ đỏ|thừa kế|ly hôn|hôn nhân gia đình|luật giao thông|vượt đèn đỏ|nồng độ cồn|luật hình sự|tội phạm|luật lao động|bảo hiểm xã hội|nghĩa vụ quân sự)/i;
+    if (!isStationeryOrEcomLaw && unrelatedLawRegex.test(q)) return true;
+
     // Raw algebra / arithmetic equations like "2x + 5 = 11" or "125 * 48 ="
     const rawEquationRegex = /(\d+\s*[xXyY]\s*[+\-*/^=]|^\s*\d+\s*[+\-*/^]\s*\d+\s*=?\s*$)/;
-    if (!isStationeryOrLaw && rawEquationRegex.test(q)) return true;
+    if (!isStationeryOrEcomLaw && rawEquationRegex.test(q)) return true;
 
     // Other clearly off-topic entertainment / speculation
     const miscOffTopicRegex =
