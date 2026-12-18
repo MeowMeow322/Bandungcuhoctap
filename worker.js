@@ -24,6 +24,22 @@ const CATALOG_SUMMARY = [
   "- Combo Học Sinh Toàn Diện (9 Món) | Giá: 195.000₫ | Danh mục: combo | Thông số: Sổ A5 + 4 bút gel + Highlight + Hộp bút vải"
 ].join("\n");
 
+const STORE_POLICY = `1. CHÍNH SÁCH ĐỔI TRẢ HÀNG CỦA GLOOP STUDY:
+   - Thời hạn: Trong vòng 7 ngày kể từ ngày nhận hàng.
+   - Đổi mới / hoàn tiền miễn phí 100% (shop chịu phí vận chuyển 2 chiều) nếu sản phẩm lỗi sản xuất (bút tắc mực, hỏng ngòi, sổ bung gáy, compa gãy/thiếu món) hoặc giao sai/thiếu hàng.
+   - Đổi theo nhu cầu (đổi mẫu/màu): hỗ trợ trong 7 ngày khi sản phẩm còn nguyên tem nhãn, chưa sử dụng (khách hỗ trợ phí ship).
+   - Quy trình: Gửi ảnh/video mở hộp kèm mã đơn qua Hotline 1900 6868 hoặc email hello@gloopstudy.vn; xử lý đổi mới hoặc hoàn tiền trong 2–3 ngày làm việc.
+
+2. CHÍNH SÁCH BẢO HÀNH CỦA GLOOP STUDY:
+   - Bảo hành 30 ngày cho dụng cụ cơ khí & vỏ cứng (Hộp Bút & Compa Pro, Bộ Thước & Compa Kim Loại, gọt bút chì lưỡi thép Nhật).
+   - Bảo hành 1-đổi-1 trong 7 ngày đối với lỗi mực/ngòi bút viết và lỗi đóng gáy sổ tay.
+   - Không áp dụng bảo hành với hư hỏng do rơi vỡ mạnh, ngâm nước hoặc tự ý tháo lắp.
+
+3. CHÍNH SÁCH BẢO VỆ DỮ LIỆU NGƯỜI DÙNG CỦA GLOOP STUDY (tuân thủ Luật Bảo vệ dữ liệu cá nhân 2025 - số 91/2025/QH15):
+   - Dữ liệu thu thập tối thiểu: Họ tên, Số điện thoại, Địa chỉ giao hàng (khi đặt đơn) và nội dung câu hỏi chat để AI phản hồi tức thì.
+   - Bảo mật & lưu trữ: Mọi kết nối được mã hóa HTTPS/TLS; cam kết không bán hoặc chia sẻ thông tin khách hàng cho bên thứ ba ngoài đơn vị vận chuyển phục vụ giao đơn; dữ liệu đơn hàng lưu trữ 1–3 năm theo Luật TMĐT 2025; lịch sử trò chuyện chỉ lưu tạm trong phiên trình duyệt và xóa ngay khi bấm làm mới (↻) hoặc đóng tab.
+   - Quyền của khách hàng: Được quyền yêu cầu truy cập, chỉnh sửa hoặc xóa dữ liệu cá nhân bất cứ lúc nào qua email hello@gloopstudy.vn hoặc Hotline 1900 6868.`;
+
 /**
  * Kho tri thức pháp luật Việt Nam đã chuẩn hóa cho Mini-RAG (chống ảo giác điều luật)
  */
@@ -159,6 +175,9 @@ QUY TẮC TỪ CHỐI NGHIÊM NGẶT:
 - KHÔNG BAO GIỜ viết code, lập trình, giải toán, giải bài tập hay viết văn mẫu.
 - KHÔNG trả lời các lĩnh vực pháp luật ngoài phạm vi mua sắm – TMĐT – dữ liệu cá nhân – AI ở trên (như đất đai, hôn nhân, giao thông, hình sự, lao động...).
 - KHÔNG trả lời các chủ đề ngoài lề (xem bói, truyện/thơ, y tế, chứng khoán, game...).
+
+[CHÍNH SÁCH CHÍNH THỨC CỦA WEBSITE GLOOP STUDY]
+${STORE_POLICY}
 
 [KHO TÀI LIỆU PHÁP LUẬT ĐÃ CHUẨN HÓA]
 ${ragBlock}
