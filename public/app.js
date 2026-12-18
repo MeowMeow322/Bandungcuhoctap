@@ -316,6 +316,7 @@
       mainBox: { w: 920, h: 1214 },
       sideBox: { w: 531, h: 789 },
       emoji: "🖊️",
+      image: "prod-1-berry-pen.jpg",
       category: "combo",
       shortDesc: "Cốc cắm bút kèm 6 bút gel pastel 0.5mm viết êm và gôm tẩy Lilac siêu sạch."
     },
@@ -330,6 +331,7 @@
       mainBox: { w: 1046, h: 1138 },
       sideBox: { w: 579, h: 695 },
       emoji: "📓",
+      image: "prod-2-cloud-notebook.jpg",
       category: "notebook",
       shortDesc: "Sổ lò xo bìa cứng bo góc giấy dày 120gsm tặng kèm chuốt bút chì mini."
     },
@@ -344,6 +346,7 @@
       mainBox: { w: 901, h: 1239 },
       sideBox: { w: 581, h: 766 },
       emoji: "📐",
+      image: "prod-3-pro-case.jpg",
       category: "tools",
       shortDesc: "Hộp bút dáng đứng chống sốc kèm thước, compa kim loại và cuộn washi tape."
     }
@@ -358,6 +361,7 @@
       category: v.category,
       bg: v.bg,
       emoji: v.emoji,
+      image: v.image,
       badge: "Studio Hero",
       heroIndex: idx,
       tags: ["nổi bật", "studio", "quà tặng", "combo", idx === 0 ? "bút" : idx === 1 ? "sổ" : "hộp bút compa"]
@@ -370,6 +374,7 @@
       category: "pen",
       bg: "#D97C9B",
       emoji: "✒️",
+      image: "prod-4-gel-set.png",
       badge: "Bán chạy",
       tags: ["bút", "bút gel", "không lem", "cấp 2", "cấp 3", "đại học", "rẻ"]
     },
@@ -381,6 +386,7 @@
       category: "pen",
       bg: "#E7A56E",
       emoji: "🖍️",
+      image: "prod-5-highlight.jpg",
       badge: "Yêu thích",
       tags: ["bút", "highlight", "dạ quang", "ghi chú", "đại học", "cấp 3"]
     },
@@ -392,6 +398,7 @@
       category: "notebook",
       bg: "#9B89D4",
       emoji: "📒",
+      image: "prod-6-dotgrid.jpg",
       badge: "Mới về",
       tags: ["sổ", "vở", "dot", "ghi chú", "đại học", "cấp 3"]
     },
@@ -403,6 +410,7 @@
       category: "tools",
       bg: "#6E9BC9",
       emoji: "📏",
+      image: "prod-7-compass-kit.jpg",
       badge: "Chuẩn thi",
       tags: ["thước", "compa", "toán", "cấp 2", "cấp 3", "dụng cụ"]
     },
@@ -414,6 +422,7 @@
       category: "tools",
       bg: "#75B99C",
       emoji: "🧼",
+      image: "prod-8-eraser-duo.jpg",
       badge: "Tiết kiệm",
       tags: ["tẩy", "gôm", "gọt", "cấp 1", "cấp 2", "rẻ"]
     },
@@ -425,6 +434,7 @@
       category: "combo",
       bg: "#CC6E8F",
       emoji: "🎒",
+      image: "prod-9-combo.jpg",
       badge: "Tiết kiệm 18%",
       tags: ["combo", "học sinh", "cấp 1", "cấp 2", "cấp 3", "dưới 200k"]
     }
@@ -1210,7 +1220,11 @@
         .map(
           (item) => `
         <div class="cart-row">
-          <div class="cart-row-icon" style="background:${item.bg}26">${item.emoji}</div>
+          <div class="cart-row-icon" style="background:${item.bg}26">${
+            item.image
+              ? `<img src="${item.image}" alt="${item.name}" loading="lazy" />`
+              : item.emoji
+          }</div>
           <div class="cart-row-info">
             <div class="cart-row-name">${item.name}</div>
             <div class="cart-row-price">${formatVND(item.price)}</div>
@@ -1309,7 +1323,11 @@
       <article class="prod-card">
         <div class="prod-thumb" style="background:linear-gradient(135deg, ${p.bg}44, ${p.bg}18)">
           <span class="prod-badge">${p.badge}</span>
-          <span style="font-size:48px" aria-hidden="true">${p.emoji}</span>
+          ${
+            p.image
+              ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+              : `<span style="font-size:48px" aria-hidden="true">${p.emoji}</span>`
+          }
         </div>
         <h3 class="prod-title">${p.name}</h3>
         <p class="prod-spec">${p.spec}</p>
@@ -1553,7 +1571,11 @@
         const card = document.createElement("div");
         card.className = "chat-card";
         card.innerHTML = `
-          <div class="chat-card-swatch" style="background:${p.bg}28">${p.emoji}</div>
+          <div class="chat-card-swatch" style="background:${p.bg}28">${
+            p.image
+              ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+              : p.emoji
+          }</div>
           <div class="chat-card-info">
             <div class="chat-card-name">${p.name}</div>
             <div class="chat-card-meta">${formatVND(p.price)} · ${p.spec}</div>
