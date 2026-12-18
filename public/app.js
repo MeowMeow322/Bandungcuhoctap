@@ -1471,13 +1471,13 @@
   const chatModelStatus = document.getElementById("chatModelStatus");
 
   const ALLOWED_MODELS = [
-    "@cf/google/gemma-4-26b-a4b-it",
-    "@cf/google/gemma-3-12b-it"
+    "@cf/google/gemma-3-12b-it",
+    "@cf/google/gemma-4-26b-a4b-it"
   ];
-  const STORAGE_KEY_MODEL = "gloop_cf_ai_model";
+  const STORAGE_KEY_MODEL = "gloop_cf_ai_model_v2";
 
-  let aiModel = localStorage.getItem(STORAGE_KEY_MODEL) || "@cf/google/gemma-4-26b-a4b-it";
-  if (!ALLOWED_MODELS.includes(aiModel)) aiModel = "@cf/google/gemma-4-26b-a4b-it";
+  let aiModel = localStorage.getItem(STORAGE_KEY_MODEL) || "@cf/google/gemma-3-12b-it";
+  if (!ALLOWED_MODELS.includes(aiModel)) aiModel = "@cf/google/gemma-3-12b-it";
   let chatHistory = [];
   let chatBusy = false;
 
