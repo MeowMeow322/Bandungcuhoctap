@@ -1605,7 +1605,7 @@
   function pushBotWelcome() {
     appendMessage(
       "bot",
-      "Xin chào! Mình là <strong>Trợ lý Gloop AI</strong>.<br/>Mình chuyên hỗ trợ 2 lĩnh vực:<br/>• <strong>So sánh &amp; chọn dụng cụ học tập</strong> (bút, sổ, compa, combo theo ngân sách)<br/>• <strong>Tra cứu pháp luật VN về mua sắm trực tuyến</strong> (Luật TMĐT 2025, Bảo vệ NTD 2023, Giao dịch điện tử 2023, Bảo vệ dữ liệu cá nhân 2025, Luật AI 2025, Hóa đơn VAT &amp; SHTT)<br/><em>Lưu ý: Nội dung pháp luật chỉ mang tính tham khảo, không thay thế luật sư. Mình không hỗ trợ viết code, giải toán hay chuyện ngoài lề.</em>"
+      "Xin chào! Mình là <strong>Trợ lý Gloop AI</strong>.<br/>Mình chuyên hỗ trợ 2 lĩnh vực:<br/>• <strong>So sánh &amp; chọn dụng cụ học tập</strong> (bút, sổ, compa, combo theo ngân sách)<br/>• <strong>Tra cứu pháp luật VN về mua sắm trực tuyến</strong> (Luật TMĐT 2025, Bảo vệ NTD 2023, Giao dịch điện tử 2023, Bảo vệ dữ liệu cá nhân 2025, Luật AI 2025, Hóa đơn VAT &amp; SHTT)<br/><em>Lưu ý: Nội dung pháp luật chỉ mang tính tham khảo, không thay thế luật sư.</em>"
     );
   }
 
