@@ -1706,7 +1706,7 @@
 
     if (/(luật|pháp luật|nghị định|bộ luật|hiến pháp|quy định|phạt|hành chính|dân sự|giáo dục|trẻ em|giao thông)/.test(q)) {
       return {
-        text: "Mình hỗ trợ giải đáp các quy định <strong>pháp luật Việt Nam</strong> (Luật Bảo vệ quyền lợi người tiêu dùng 2023, Luật Thương mại điện tử, Luật Giáo dục 2019, Luật Trẻ em, Bộ luật Dân sự, Luật Giao thông đường bộ...).<br/><em>(Khi triển khai lên Cloudflare Worker qua <code>wrangler deploy</code>, Gemma 4 trên Workers AI sẽ trả lời chi tiết mọi tình huống pháp luật cụ thể.)</em>"
+        text: "Mình hỗ trợ tra cứu các quy định <strong>pháp luật Việt Nam về bán hàng điện tử &amp; quyền lợi người tiêu dùng</strong> (Luật Thương mại điện tử 2025, Luật Bảo vệ quyền lợi người tiêu dùng 2023, Luật Giao dịch điện tử 2023, Luật Bảo vệ dữ liệu cá nhân 2025, Luật Trí tuệ nhân tạo 2025, Thuế &amp; Hóa đơn điện tử, Luật Quảng cáo &amp; SHTT). Bạn muốn hỏi cụ thể về quyền đổi trả, bảo mật dữ liệu hay xuất hóa đơn VAT?<br/><em>(Thông tin chỉ mang tính tham khảo, không thay thế tư vấn luật sư.)</em>"
       };
     }
 
