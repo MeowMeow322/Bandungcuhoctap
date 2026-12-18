@@ -317,6 +317,8 @@
       sideBox: { w: 531, h: 789 },
       emoji: "🖊️",
       image: "prod-1-berry-pen.jpg",
+      stock: 12,
+      unit: "bộ",
       category: "combo",
       shortDesc: "Cốc cắm bút kèm 6 bút gel pastel 0.5mm viết êm và gôm tẩy Lilac siêu sạch."
     },
@@ -332,6 +334,8 @@
       sideBox: { w: 579, h: 695 },
       emoji: "📓",
       image: "prod-2-cloud-notebook.jpg",
+      stock: 18,
+      unit: "cuốn",
       category: "notebook",
       shortDesc: "Sổ lò xo bìa cứng bo góc giấy dày 120gsm tặng kèm chuốt bút chì mini."
     },
@@ -347,6 +351,8 @@
       sideBox: { w: 581, h: 766 },
       emoji: "📐",
       image: "prod-3-pro-case.jpg",
+      stock: 8,
+      unit: "bộ",
       category: "tools",
       shortDesc: "Hộp bút dáng đứng chống sốc kèm thước, compa kim loại và cuộn washi tape."
     }
@@ -362,6 +368,8 @@
       bg: v.bg,
       emoji: v.emoji,
       image: v.image,
+      stock: v.stock,
+      unit: v.unit,
       badge: "Studio Hero",
       heroIndex: idx,
       tags: ["nổi bật", "studio", "quà tặng", "combo", idx === 0 ? "bút" : idx === 1 ? "sổ" : "hộp bút compa"]
@@ -371,6 +379,8 @@
       name: "Set 6 Bút Gel Khô Nhanh 0.5mm",
       spec: "Mực đen & xanh đậm · Đệm tay silicon êm",
       price: 68000,
+      stock: 25,
+      unit: "set",
       category: "pen",
       bg: "#D97C9B",
       emoji: "✒️",
@@ -383,6 +393,8 @@
       name: "Bộ 6 Bút Highlight Pastel Dịu Mắt",
       spec: "Đầu vát 1–4mm · Không thấm qua giấy 80gsm",
       price: 75000,
+      stock: 20,
+      unit: "bộ",
       category: "pen",
       bg: "#E7A56E",
       emoji: "🖍️",
@@ -395,6 +407,8 @@
       name: "Sổ Chấm Dot Grid A5 Bullet Journal",
       spec: "160 trang giấy kem 120gsm · Mở phẳng 180°",
       price: 95000,
+      stock: 15,
+      unit: "cuốn",
       category: "notebook",
       bg: "#9B89D4",
       emoji: "📒",
@@ -407,6 +421,8 @@
       name: "Bộ Thước & Compa Hình Học Kim Loại",
       spec: "Thước 20cm, ê-ke, đo độ, compa khóa trục",
       price: 89000,
+      stock: 10,
+      unit: "bộ",
       category: "tools",
       bg: "#6E9BC9",
       emoji: "📏",
@@ -419,6 +435,8 @@
       name: "Bộ Đôi Tẩy Siêu Sạch & Gọt Bút Chì",
       spec: "Ít vụn bụi · Lưỡi thép Nhật sắc bén",
       price: 45000,
+      stock: 30,
+      unit: "bộ",
       category: "tools",
       bg: "#75B99C",
       emoji: "🧼",
@@ -431,6 +449,8 @@
       name: "Combo Học Sinh Toàn Diện (9 Món)",
       spec: "Sổ A5 + 4 bút gel + Highlight + Hộp bút vải",
       price: 195000,
+      stock: 6,
+      unit: "combo",
       category: "combo",
       bg: "#CC6E8F",
       emoji: "🎒",
@@ -1330,7 +1350,7 @@
           }
         </div>
         <h3 class="prod-title">${p.name}</h3>
-        <p class="prod-spec">${p.spec}</p>
+        <p class="prod-spec">${p.spec} · <strong>Còn ${p.stock} ${p.unit}</strong></p>
         <div class="prod-foot">
           <span class="prod-price">${formatVND(p.price)}</span>
           <button type="button" class="prod-add-btn" data-add-prod="${p.id}">+ Thêm giỏ</button>
@@ -1546,7 +1566,7 @@
       .replace(/\n/g, "<br/>");
   }
 
-  function appendMessage(role, htmlText, products = [], citations = []) {
+  function appendMessage(role, htmlText, products = [], citations = [], orderSlip = []) {
     const wrap = document.createElement("div");
     wrap.className = `msg msg-${role}`;
 
@@ -1554,6 +1574,17 @@
     bubble.className = "msg-bubble";
     bubble.innerHTML = htmlText;
     wrap.appendChild(bubble);
+
+    if (role === "bot" && Array.isArray(orderSlip) && orderSlip.length > 0) {
+      const orderBtn = document.createElement("button");
+      orderBtn.type = "button";
+      orderBtn.className = "chat-mini-btn";
+      orderBtn.style.alignSelf = "flex-start";
+      orderBtn.dataset.orderSlip = JSON.stringify(orderSlip);
+      const totalQty = orderSlip.reduce((s, i) => s + i.qty, 0);
+      orderBtn.textContent = `+ Thêm cả phiếu (${totalQty} món) vào giỏ hàng`;
+      wrap.appendChild(orderBtn);
+    }
 
     if (role === "bot" && Array.isArray(citations) && citations.length > 0) {
       const citeBox = document.createElement("div");
@@ -1616,7 +1647,7 @@
   function isOffTopicRequest(rawText) {
     const q = rawText.toLowerCase();
     const isInScope =
-      /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|thanh toán|thương mại điện tử|bán hàng điện tử|giao dịch điện tử|mua hàng online|đổi trả|người tiêu dùng|hóa đơn|thuế|vat|hàng giả|chính hãng|bảo hành|khiếu nại|hoàn tiền|giao hàng|dữ liệu cá nhân|riêng tư|bảo mật|trí tuệ nhân tạo|luật ai|gắn nhãn|khuyến mại|hợp đồng|rủi ro|quảng cáo|sở hữu trí tuệ)/.test(
+      /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|phiếu đặt hàng|đặt hàng|tồn kho|còn bao nhiêu|mấy cái|ngân sách|rẻ nhất|giảm giá|so sánh|mindmap|thanh toán|thương mại điện tử|bán hàng điện tử|giao dịch điện tử|mua hàng online|đổi trả|người tiêu dùng|hóa đơn|thuế|vat|hàng giả|chính hãng|bảo hành|khiếu nại|hoàn tiền|giao hàng|dữ liệu cá nhân|riêng tư|bảo mật|trí tuệ nhân tạo|luật ai|gắn nhãn|khuyến mại|hợp đồng|rủi ro|quảng cáo|sở hữu trí tuệ)/.test(
         q
       );
 
@@ -1651,6 +1682,23 @@
   function detectMentionedProducts(replyText) {
     const lower = replyText.toLowerCase();
     return CATALOG.filter((p) => lower.includes(p.name.toLowerCase())).slice(0, 3);
+  }
+
+  function detectOrderSlipItems(userMessage) {
+    const q = userMessage.toLowerCase();
+    if (!/(phiếu đặt hàng|đặt hàng mẫu|lên đơn|tạo đơn|thêm vào giỏ)/.test(q)) return [];
+    const items = [];
+    for (const p of CATALOG) {
+      const escaped = p.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(\\d+)\\s*(?:cái|bộ|cuốn|set|combo|món)?\\s*${escaped}`, "i");
+      const m = q.match(re);
+      if (m) {
+        items.push({ id: p.id, name: p.name, qty: Math.min(p.stock, Math.max(1, Number(m[1]))) });
+      } else if (q.includes(p.name.toLowerCase())) {
+        items.push({ id: p.id, name: p.name, qty: 1 });
+      }
+    }
+    return items;
   }
 
   async function callCloudflareWorkerAI(userMessage) {
@@ -1848,15 +1896,17 @@
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
     try {
+      const orderSlip = detectOrderSlipItems(clean);
       const reply = await callCloudflareWorkerAI(clean);
       typingWrap.remove();
-      appendMessage("bot", reply.text, reply.products || [], reply.citations || []);
+      appendMessage("bot", reply.text, reply.products || [], reply.citations || [], orderSlip);
     } catch (err) {
       // Graceful fallback when previewing locally without wrangler dev / Workers AI
       await wait(REDUCED_MOTION ? 0 : 260);
       typingWrap.remove();
+      const orderSlip = detectOrderSlipItems(clean);
       const fallback = generateOfflineReply(clean);
-      appendMessage("bot", fallback.text, fallback.products || [], fallback.citations || []);
+      appendMessage("bot", fallback.text, fallback.products || [], fallback.citations || [], orderSlip);
     } finally {
       chatBusy = false;
     }
@@ -1876,6 +1926,17 @@
   });
 
   chatMessages.addEventListener("click", (e) => {
+    const slipBtn = e.target.closest("[data-order-slip]");
+    if (slipBtn) {
+      try {
+        const items = JSON.parse(slipBtn.dataset.orderSlip || "[]");
+        items.forEach((it) => addToCart(it.id, it.qty));
+        triggerCartBump();
+        showToast("Đã thêm toàn bộ phiếu đặt hàng vào giỏ!");
+        openOverlay("cartOverlay");
+      } catch {}
+      return;
+    }
     const addBtn = e.target.closest("[data-chat-add]");
     if (addBtn) {
       const prod = CATALOG.find((p) => p.id === addBtn.dataset.chatAdd);
