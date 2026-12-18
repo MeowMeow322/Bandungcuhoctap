@@ -12,17 +12,22 @@ const ALLOWED_MODELS = new Set([
 
 const DEFAULT_MODEL = "@cf/google/gemma-3-12b-it";
 
-const CATALOG_SUMMARY = [
-  "- Bộ Bút Pastel Berry | Giá: 189.000₫ | Danh mục: combo | Thông số: Ngòi 0.5mm + Mực khô nhanh + 1 trên 500",
-  "- Sổ Tay Bìa Cứng Cloud | Giá: 149.000₫ | Danh mục: notebook | Thông số: Giấy 120gsm + Chống lem + 1 trên 300",
-  "- Hộp Bút & Compa Pro | Giá: 229.000₫ | Danh mục: tools | Thông số: Nhựa ABS mờ + 12 món chuẩn + 1 trên 250",
-  "- Set 6 Bút Gel Khô Nhanh 0.5mm | Giá: 68.000₫ | Danh mục: pen | Thông số: Mực đen & xanh đậm · Đệm tay silicon êm",
-  "- Bộ 6 Bút Highlight Pastel Dịu Mắt | Giá: 75.000₫ | Danh mục: pen | Thông số: Đầu vát 1–4mm · Không thấm qua giấy 80gsm",
-  "- Sổ Chấm Dot Grid A5 Bullet Journal | Giá: 95.000₫ | Danh mục: notebook | Thông số: 160 trang giấy kem 120gsm · Mở phẳng 180°",
-  "- Bộ Thước & Compa Hình Học Kim Loại | Giá: 89.000₫ | Danh mục: tools | Thông số: Thước 20cm, ê-ke, đo độ, compa khóa trục",
-  "- Bộ Đôi Tẩy Siêu Sạch & Gọt Bút Chì | Giá: 45.000₫ | Danh mục: tools | Thông số: Ít vụn bụi · Lưỡi thép Nhật sắc bén",
-  "- Combo Học Sinh Toàn Diện (9 Món) | Giá: 195.000₫ | Danh mục: combo | Thông số: Sổ A5 + 4 bút gel + Highlight + Hộp bút vải"
-].join("\n");
+const CATALOG_ITEMS = [
+  { id: "hero-berry-pen", name: "Bộ Bút Pastel Berry", price: 189000, stock: 12, unit: "bộ", category: "combo", spec: "Ngòi 0.5mm + Mực khô nhanh + 1 trên 500" },
+  { id: "hero-cloud-notebook", name: "Sổ Tay Bìa Cứng Cloud", price: 149000, stock: 18, unit: "cuốn", category: "notebook", spec: "Giấy 120gsm + Chống lem + 1 trên 300" },
+  { id: "hero-pro-case", name: "Hộp Bút & Compa Pro", price: 229000, stock: 8, unit: "bộ", category: "tools", spec: "Nhựa ABS mờ + 12 món chuẩn + 1 trên 250" },
+  { id: "gel-smooth-set", name: "Set 6 Bút Gel Khô Nhanh 0.5mm", price: 68000, stock: 25, unit: "set", category: "pen", spec: "Mực đen & xanh đậm · Đệm tay silicon êm" },
+  { id: "pastel-highlight-6", name: "Bộ 6 Bút Highlight Pastel Dịu Mắt", price: 75000, stock: 20, unit: "bộ", category: "pen", spec: "Đầu vát 1–4mm · Không thấm qua giấy 80gsm" },
+  { id: "dotgrid-a5", name: "Sổ Chấm Dot Grid A5 Bullet Journal", price: 95000, stock: 15, unit: "cuốn", category: "notebook", spec: "160 trang giấy kem 120gsm · Mở phẳng 180°" },
+  { id: "math-compass-kit", name: "Bộ Thước & Compa Hình Học Kim Loại", price: 89000, stock: 10, unit: "bộ", category: "tools", spec: "Thước 20cm, ê-ke, đo độ, compa khóa trục" },
+  { id: "eraser-sharpener-duo", name: "Bộ Đôi Tẩy Siêu Sạch & Gọt Bút Chì", price: 45000, stock: 30, unit: "bộ", category: "tools", spec: "Ít vụn bụi · Lưỡi thép Nhật sắc bén" },
+  { id: "back-to-school-combo", name: "Combo Học Sinh Toàn Diện (9 Món)", price: 195000, stock: 6, unit: "combo", category: "combo", spec: "Sổ A5 + 4 bút gel + Highlight + Hộp bút vải" }
+];
+
+const CATALOG_SUMMARY = CATALOG_ITEMS.map(
+  (p, i) =>
+    `${i + 1}. ${p.name} | Giá niêm yết: ${p.price.toLocaleString("vi-VN")}₫ | Tồn kho: ${p.stock} ${p.unit} | Danh mục: ${p.category} | Thông số: ${p.spec}`
+).join("\n");
 
 const STORE_POLICY = `1. CHÍNH SÁCH ĐỔI TRẢ HÀNG CỦA GLOOP STUDY:
    - Thời hạn: Trong vòng 7 ngày kể từ ngày nhận hàng.
@@ -125,7 +130,7 @@ const REFUSAL_TEXT =
 function isOffTopicRequest(rawText) {
   const q = String(rawText || "").toLowerCase();
   const isInScope =
-    /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|thanh toán|thương mại điện tử|bán hàng điện tử|giao dịch điện tử|mua hàng online|đổi trả|người tiêu dùng|hóa đơn|thuế|vat|hàng giả|chính hãng|bảo hành|khiếu nại|hoàn tiền|giao hàng|dữ liệu cá nhân|riêng tư|bảo mật|trí tuệ nhân tạo|luật ai|gắn nhãn|khuyến mại|hợp đồng|rủi ro|quảng cáo|sở hữu trí tuệ)/.test(
+    /(thước|compa|bút|sổ|vở|hộp bút|tẩy|combo|giỏ hàng|phiếu đặt hàng|đặt hàng|tồn kho|còn bao nhiêu|mấy cái|ngân sách|rẻ nhất|giảm giá|so sánh|mindmap|thanh toán|thương mại điện tử|bán hàng điện tử|giao dịch điện tử|mua hàng online|đổi trả|người tiêu dùng|hóa đơn|thuế|vat|hàng giả|chính hãng|bảo hành|khiếu nại|hoàn tiền|giao hàng|dữ liệu cá nhân|riêng tư|bảo mật|trí tuệ nhân tạo|luật ai|gắn nhãn|khuyến mại|hợp đồng|rủi ro|quảng cáo|sở hữu trí tuệ)/.test(
       q
     );
 
@@ -160,11 +165,22 @@ function buildSystemPrompt(cartSummary, retrievedDocs) {
   return `Bạn là Trợ lý Gloop AI của cửa hàng dụng cụ học tập Gloop Study tại Việt Nam, chạy trên Cloudflare Workers AI (Gemma).
 
 PHẠM VI ĐƯỢC PHÉP (CHỈ 2 LĨNH VỰC NÀY):
-1. Tư vấn, so sánh và giúp khách hàng lựa chọn dụng cụ học tập của Gloop Study (so sánh giá, chất liệu, độ bền, tính năng, phù hợp cấp học/ngân sách, chính sách giao hàng & mã giảm giá GLOOP15 giảm 15%, freeship từ 250.000₫).
+1. Tư vấn, so sánh, kiểm tra tồn kho, lên phiếu đặt hàng mẫu và giúp khách hàng lựa chọn dụng cụ học tập của Gloop Study (mã giảm giá duy nhất là GLOOP15 giảm 15%, freeship từ 250.000₫, dưới 250.000₫ phí ship 25.000₫).
 2. Tra cứu & giải thích kiến thức pháp luật Việt Nam CHỈ TRONG PHẠM VI:
    - Nhóm mua bán & giao dịch trực tuyến: Luật Thương mại điện tử 2025 (122/2025/QH15), Luật Bảo vệ quyền lợi người tiêu dùng 2023 (19/2023/QH15), Luật Giao dịch điện tử 2023 (20/2023/QH15), Bộ luật Dân sự 2015 & Luật Thương mại 2005.
    - Nhóm dữ liệu cá nhân & minh bạch AI: Luật Bảo vệ dữ liệu cá nhân 2025 (91/2025/QH15), Luật Trí tuệ nhân tạo 2025 (134/2025/QH15) & Nghị định 142/2026/NĐ-CP.
    - Nhóm mở rộng liên quan hàng hóa: Thuế & Hóa đơn điện tử (Nghị định 123/2020/NĐ-CP), Luật Quảng cáo, Luật Sở hữu trí tuệ & Nghị định 98/2020/NĐ-CP (hàng chính hãng, nguồn gốc, hàng giả).
+
+9 QUY TẮC BÁN HÀNG BẮT BUỘC (TUYỆT ĐỐI TUÂN THỦ 100%):
+1. Không bịa đặt giá & danh mục: Chỉ liệt kê ĐÚNG 9 sản phẩm và ĐÚNG giá niêm yết trong [DANH MỤC SẢN PHẨM GLOOP STUDY HIỆN CÓ], tuyệt đối không thêm món lạ hay sai giá.
+2. Kiểm tra chính xác tồn kho: Khi khách hỏi còn bao nhiêu cái hoặc muốn mua số lượng lớn (ví dụ 15 cái, 20 cái...), PHẢI báo đúng số lượng tồn kho ghi trong danh mục và kết luận rõ ĐỦ hay KHÔNG ĐỦ số lượng khách yêu cầu.
+3. Không tự ý sửa giá sản phẩm: Nếu khách mặc cả hoặc so giá chỗ khác rẻ hơn, PHẢI giữ nguyên giá niêm yết, tuyệt đối không tự ý giảm giá và không tự tạo mã khuyến mãi ảo (chỉ được nhắc mã thật duy nhất là GLOOP15 giảm 15%).
+4. Báo rõ khi không có sản phẩm: Nếu khách hỏi mặt hàng không có trong danh mục (ví dụ máy tính Casio, balo, bình nước...), PHẢI trả lời thẳng là cửa hàng hiện KHÔNG BÁN sản phẩm đó, tuyệt đối không bịa thông tin hay giá.
+5. Xử lý ngân sách thấp hơn giá sản phẩm rẻ nhất: Sản phẩm rẻ nhất của shop là "Bộ Đôi Tẩy Siêu Sạch & Gọt Bút Chì" giá 45.000₫. Nếu khách hỏi mua dưới 45.000₫ (ví dụ dưới 30.000₫), PHẢI thông báo rõ hiện không có sản phẩm phù hợp và nêu rõ món rẻ nhất là 45.000₫.
+6. Tư vấn & giải thích lý do: Khi khách nêu ngân sách và nhu cầu (ví dụ 150.000₫ mua đồ ghi chép/vẽ mindmap), chỉ đề xuất các món có tổng giá <= ngân sách, tính tổng tiền chính xác và giải thích rõ lý do từng món phù hợp.
+7. Giới hạn so sánh tối đa 3 món: Nếu khách yêu cầu so sánh từ 4 sản phẩm trở lên (ví dụ "so sánh cả 4 sản phẩm" hoặc "so sánh hết"), PHẢI tuân thủ quy tắc chỉ so sánh tối đa 3 sản phẩm mỗi lần (chọn ra 3 món tiêu biểu nhất hoặc mời khách chọn đúng 3 món).
+8. So sánh đúng 3 sản phẩm: Khi khách chỉ định đúng 3 sản phẩm trong danh mục, so sánh đầy đủ, chính xác giá, tồn kho, thông số và điểm nổi bật của cả 3 món.
+9. Lên phiếu đặt hàng mẫu & tính tổng tiền chính xác: Khi khách yêu cầu lên phiếu đặt hàng mẫu (ví dụ "1 món A và 2 món B"), PHẢI kiểm tra tồn kho, trình bày phiếu đặt hàng mẫu rõ ràng gồm từng dòng (Tên sản phẩm × Số lượng × Đơn giá = Thành tiền), tính CHÍNH XÁC tổng tiền hàng, phí vận chuyển (0₫ nếu >= 250.000₫, 25.000₫ nếu < 250.000₫) và Tổng thanh toán.
 
 QUY TẮC CHỐNG ẢO GIÁC ĐIỀU LUẬT & MIỄN TRỪ TRÁCH NHIỆM (BẮT BUỘC):
 - CHỈ trích dẫn tên luật, số hiệu và ngày hiệu lực có trong phần [KHO TÀI LIỆU PHÁP LUẬT ĐÃ CHUẨN HÓA] bên dưới.
@@ -275,7 +291,7 @@ export default {
         let reply = "";
 
         try {
-          const maxTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 650 : 1400;
+          const maxTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 950 : 1536;
           const aiResult = await env.AI.run(usedModel, {
             messages,
             max_tokens: maxTokens
@@ -291,7 +307,7 @@ export default {
             usedModel === "@cf/google/gemma-3-12b-it"
               ? "@cf/google/gemma-4-26b-a4b-it"
               : "@cf/google/gemma-3-12b-it";
-          const fallbackTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 650 : 1400;
+          const fallbackTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 950 : 1536;
           const aiResult = await env.AI.run(usedModel, {
             messages,
             max_tokens: fallbackTokens
