@@ -10,7 +10,7 @@ const ALLOWED_MODELS = new Set([
   "@cf/google/gemma-3-12b-it"
 ]);
 
-const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const DEFAULT_MODEL = "@cf/google/gemma-3-12b-it";
 
 const CATALOG_SUMMARY = [
   "- Bộ Bút Pastel Berry | Giá: 189.000₫ | Danh mục: combo | Thông số: Ngòi 0.5mm + Mực khô nhanh + 1 trên 500",
@@ -234,7 +234,7 @@ export default {
       const cartSummary = typeof payload.cartSummary === "string" ? payload.cartSummary.slice(0, 500) : "";
       const history = Array.isArray(payload.history)
         ? payload.history
-            .slice(-6)
+            .slice(-4)
             .filter(
               (m) =>
                 m &&
@@ -242,7 +242,7 @@ export default {
                 typeof m.content === "string" &&
                 m.content.trim().length > 0
             )
-            .map((m) => ({ role: m.role, content: m.content.slice(0, 800) }))
+            .map((m) => ({ role: m.role, content: m.content.slice(0, 600) }))
         : [];
 
       const messages = [
@@ -253,9 +253,10 @@ export default {
 
       try {
         let usedModel = model;
+        const maxTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 650 : 1536;
         let aiResult = await env.AI.run(usedModel, {
           messages,
-          max_tokens: 2048
+          max_tokens: maxTokens
         });
         let reply = extractWorkerAiText(aiResult);
 
@@ -264,7 +265,7 @@ export default {
           usedModel = "@cf/google/gemma-3-12b-it";
           aiResult = await env.AI.run(usedModel, {
             messages,
-            max_tokens: 1536
+            max_tokens: 650
           });
           reply = extractWorkerAiText(aiResult);
         }
