@@ -253,19 +253,29 @@ export default {
 
       try {
         let usedModel = model;
-        const maxTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 650 : 1536;
-        let aiResult = await env.AI.run(usedModel, {
-          messages,
-          max_tokens: maxTokens
-        });
-        let reply = extractWorkerAiText(aiResult);
+        let reply = "";
 
-        // Nếu Gemma 4 tiêu thụ hết token cho suy luận mà chưa xuất text, tự động dự phòng sang Gemma 3 12B
-        if (!reply && usedModel !== "@cf/google/gemma-3-12b-it") {
-          usedModel = "@cf/google/gemma-3-12b-it";
-          aiResult = await env.AI.run(usedModel, {
+        try {
+          const maxTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 650 : 1400;
+          const aiResult = await env.AI.run(usedModel, {
             messages,
-            max_tokens: 650
+            max_tokens: maxTokens
+          });
+          reply = extractWorkerAiText(aiResult);
+        } catch (primaryErr) {
+          console.warn(JSON.stringify({ event: "primary_model_failed", model: usedModel, error: String(primaryErr) }));
+        }
+
+        // Tự động dự phòng sang model Gemma còn lại nếu model chính gặp lỗi hoặc chưa xuất text
+        if (!reply) {
+          usedModel =
+            usedModel === "@cf/google/gemma-3-12b-it"
+              ? "@cf/google/gemma-4-26b-a4b-it"
+              : "@cf/google/gemma-3-12b-it";
+          const fallbackTokens = usedModel === "@cf/google/gemma-3-12b-it" ? 650 : 1400;
+          const aiResult = await env.AI.run(usedModel, {
+            messages,
+            max_tokens: fallbackTokens
           });
           reply = extractWorkerAiText(aiResult);
         }
